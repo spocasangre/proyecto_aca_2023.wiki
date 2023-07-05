@@ -21,7 +21,7 @@ El componente del lado del servidor comprende una API REST implementada con el f
 
 ### Arquitectura.
 
-Utilizamos una arquitectura basada en MVC, pero con modificaciones ya que al se busca responder datos en formato JSON en lugar de vistas generadas con HTML. A continuación se presenta dicha arquitectura:
+Utilizamos una arquitectura basada en MVC, pero con modificaciones ya que se busca responder datos en formato JSON en lugar de vistas generadas con HTML. A continuación se presenta dicha arquitectura:
 
 en src/main/java/nombre_paquete_principal:
 
