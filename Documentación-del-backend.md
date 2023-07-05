@@ -45,7 +45,7 @@ en src/main/resources:
 * application.properties
 * archivo_configuración_firebase.json
 
-### Configuraciones
+### 4. Configuraciones
 El framework utilizado viene con un mecanismo incorporado para la rápida y sencilla configuración de la aplicación, utilizando un archivo llamado application.properties. Se encuentra dentro de la carpeta **src/main/resources**. Además el framework proporciona varias propiedades (en formato clave=valor) que se pueden configurar en el archivo antes mencionado, alguna de las propiedades poseen valores por defecto. El framework también nos permite definir nuestras propias propiedades si es necesario.
 
 En nuestro caso las configuraciones necesarias a realizar son las siguientes:
@@ -62,7 +62,7 @@ En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 * app.firebase-configuration- *<String: nombre del archivo .json que contiene la configuración de firebase, ubicado en src/main/resources>*
 * app.firebase.google.maps.key= *<String: key de la api de google maps>*
 
-### 4. Rutas
+### 5. Rutas
 http://api-app-ellas.us-east-1.elasticbeanstalk.com
 
 **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
