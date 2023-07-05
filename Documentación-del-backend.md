@@ -101,3 +101,12 @@ GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs | admin o us
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs/detail/:_id | admin o usuario | Obtener información detallada de un blog | id del blog
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs/imagenes | admin o usuario | Obtiene todas las imagenes de los blogs | id_imagen
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs | admin o usuario | Crea un nuevo blog | **title**(string, required)  **subtitle**(string) **description**(string)  **image**(string) **id_user**(number, required)
+
+**Advisory:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory*
+
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory/:_id | admin o usuario | Obtener asesores por tipo | id del tipo
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory/detail/:_id | admin o usuario | Obtener información detallada de asesor | id del asesor
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory | admin | Crea un nuevo asesor | **type**(number, required)  **fullname**(string, required) **number**(snumber, required)  **image**(string)
+DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory/delete_advisor/:_id | admin | Eliminar un asesor | id del asesor
