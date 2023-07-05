@@ -65,7 +65,7 @@ En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 ### Rutas
 http://api-app-ellas.us-east-1.elasticbeanstalk.com
 
-### **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
+**Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
 
 Método | Ruta | Descripción | Parámetros 
 ------------ | ------------- | ------------ | -------------
@@ -78,14 +78,14 @@ POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/change_passw
 
 Requieren token bearer asignado en el login con vigencia de 1 día:
 
-### **Usuarios:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user*
+**Usuarios:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user*
 
 Método | Ruta | Rol Requerido | Descripción | Parámetros 
 ------------ | ------------- | ------------ | ------------- | -------------
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user | admin | Obtiene todos los usuarios con su información |  n/a
 DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user/delete_user/:_id | admin o usuario | Elimina usuario | Id de usuario
 
-### **Contactos:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact*
+**Contactos:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact*
 
 Método | Ruta | Rol Requerido | Descripción | Parámetros 
 ------------ | ------------- | ------------ | ------------- | -------------
@@ -93,7 +93,7 @@ POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact | usuario
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Obtiene todos los contactos pertenecientes al usuario |  Id de usuario
 DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Elimina contacto por id | Id de usuario a eliminar
 
-### **Blogs:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs*
+**Blogs:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs*
 
 Método | Ruta | Rol Requerido | Descripción | Parámetros 
 ------------ | ------------- | ------------ | ------------- | -------------
