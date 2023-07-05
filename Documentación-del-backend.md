@@ -62,7 +62,25 @@ En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 * app.firebase-configuration- *<String: nombre del archivo .json que contiene la configuración de firebase, ubicado en src/main/resources>*
 * app.firebase.google.maps.key= *<String: key de la api de google maps>*
 
-### 5. Rutas
+### 5. Deployment
+
+Para ejecutarla de manera local se tiene cómo prerrequisito tener instalado el SDK de JAVA 17 y tener el directorio bin añadido al PATH en las variables de entorno, además de tener acceso a internet para comunicarse con los servicios de MAPS API y FCM, aparte de tener un servidor de base de datos de Postgre levantado. Cumpliendo lo anterior, para ejecutarlo cómo un JAR independiente, basta con compilar la aplicación mediante los siguientes comandos:
+```bash
+mvn clean
+```
+y luego:
+```bash
+mvn package
+```
+
+lo anterior generará un archivo .jar en la carpeta **TARGET**, por último en la terminal ejecutamos el siguiente comando:
+```bash
+java -jar <your_app_name>-<your_app_version>.jar
+```
+
+completado los pasos anteriores, podremos acceder a nuestra API REST mediante un cliente http cómo Insomnia API Client o con Postman.
+
+### 6. Rutas
 http://api-app-ellas.us-east-1.elasticbeanstalk.com
 
 **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
