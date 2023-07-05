@@ -73,7 +73,8 @@ POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/signup | Reg
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/login | Iniciar Sesión | **email**(string, required) **password** **fToken**(string)
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/send_code | Enviar código de verificación | **email**(string, required)
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/verify_code | Verificar código recibído | **email**(string, required) **code**(string, required)
-POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/change_password | Cambiar contraseña | **codigo**(string, required) **password**(string, required)
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/change_password | Cambiar contraseña | **codigo**(string, required) **password**
+(string, required)
 
 Requieren token bearer asignado en el login con vigencia de 1 día:
 
@@ -92,3 +93,11 @@ POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact | usuario
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Obtiene todos los contactos pertenecientes al usuario |  Id de usuario
 DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Elimina contacto por id | Id de usuario a eliminar
 
+### **Blogs:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs*
+
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs | admin o usuario | Obtener todos los blogs | n/a
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs/detail/:_id | admin o usuario | Obtener información detallada de un blog | id del blog
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs/imagenes | admin o usuario | Obtiene todas las imagenes de los blogs | id_imagen
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/blogs | admin o usuario | Crea un nuevo blog | **title**(string, required)  **subtitle**(string) **description**(string)  **image**(string) **id_user**(number, required)
