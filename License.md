@@ -1,4 +1,4 @@
-## Análisis de licencias en el repositorio
+## Análisis de licencias en repositorio
 **Librerías externas utilizadas en el proyecto**
 
 **App Móvil Android:**
