@@ -1,8 +1,8 @@
-### Introducción.
+### 1. Introducción.
 
 El componente del lado del servidor comprende una API REST implementada con el framework Spring Boot en la versión 2.7.0, aprovechando Java en su versión 17 y Maven como herramienta de gestión de dependencias. Para garantizar la autenticación y autorización, se emplea JWT como mecanismo, mientras que PostgreSQL se selecciona como el motor de base de datos relacional. Además se usan servicios externos cómo lo son la api de google maps para la obtención de imágenes de mapas estáticos, y el envió de mensajes multiplataforma por medio de Firebase Cloud Messaging (FCM).
 
-### Dependencias
+### 2. Dependencias
 * Internas (Propias de Spring Boot, agregadas desde el initializr):
   * Web
   * JPA
@@ -19,7 +19,7 @@ El componente del lado del servidor comprende una API REST implementada con el f
   * firebase-admin
   * jts-core
 
-### Arquitectura.
+### 3. Arquitectura.
 
 Utilizamos una arquitectura basada en MVC, pero con modificaciones ya que se busca responder datos en formato JSON en lugar de vistas generadas con HTML. A continuación se presenta dicha arquitectura:
 
@@ -62,7 +62,7 @@ En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 * app.firebase-configuration- *<String: nombre del archivo .json que contiene la configuración de firebase, ubicado en src/main/resources>*
 * app.firebase.google.maps.key= *<String: key de la api de google maps>*
 
-### Rutas
+### 4. Rutas
 http://api-app-ellas.us-east-1.elasticbeanstalk.com
 
 **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
