@@ -3,7 +3,7 @@
 El componente del lado del servidor comprende una API REST implementada con el framework Spring Boot en la versión 2.7.0, aprovechando Java en su versión 17 y Maven como herramienta de gestión de dependencias. Para garantizar la autenticación y autorización, se emplea JWT como mecanismo, mientras que PostgreSQL se selecciona como el motor de base de datos relacional. Además se usan servicios externos cómo lo son la api de google maps para la obtención de imágenes de mapas estáticos, y el envió de mensajes multiplataforma por medio de Firebase Cloud Messaging (FCM).
 
 ### Dependencias
-* Internas (Propias de Spring Boot):
+* Internas (Propias de Spring Boot, agregadas desde el initializr):
   * Web
   * JPA
   * Security
@@ -62,4 +62,12 @@ En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 * app.firebase-configuration- *<String: nombre del archivo .json que contiene la configuración de firebase, ubicado en src/main/resources>*
 * app.firebase.google.maps.key= *<String: key de la api de google maps>*
 
+### Rutas
+http://api-app-ellas.us-east-1.elasticbeanstalk.com
 
+### **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
+
+Método | Ruta | Descripción | Parámetros 
+------------ | -------------|------------ | -------------
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/signup | Registrar nuevo usuario | **nombre**(string, required, unique) **telefono**(number, required, unique) **correo**(string, required, unique)  **password**(string) **id_rol**(number, required) 
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/login | Iniciar Sesión | **email**(string, required) **password** **fToken**(string)
