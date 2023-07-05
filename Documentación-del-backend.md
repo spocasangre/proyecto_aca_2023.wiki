@@ -46,7 +46,7 @@ en src/main/resources:
 * archivo_configuración_firebase.json
 
 ### Configuraciones
-El framework utilizado viene con un mecanismo incorporado para la rápida y sencilla configuración de la aplicación, utilizando un archivo llamado application.properties. Se encuentra dentro de la carpeta src/main/resources. Además el framework proporciona varias propiedades (en formato clave=valor) que se pueden configurar en el archivo antes mencionado, alguna de las propiedades poseen valores por defecto. El framework también nos permite definir nuestras propias propiedades si es necesario.
+El framework utilizado viene con un mecanismo incorporado para la rápida y sencilla configuración de la aplicación, utilizando un archivo llamado application.properties. Se encuentra dentro de la carpeta **src/main/resources**. Además el framework proporciona varias propiedades (en formato clave=valor) que se pueden configurar en el archivo antes mencionado, alguna de las propiedades poseen valores por defecto. El framework también nos permite definir nuestras propias propiedades si es necesario.
 
 En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 
@@ -68,6 +68,27 @@ http://api-app-ellas.us-east-1.elasticbeanstalk.com
 ### **Autenticación:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth*
 
 Método | Ruta | Descripción | Parámetros 
------------- | -------------|------------ | -------------
-POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/signup | Registrar nuevo usuario | **nombre**(string, required, unique) **telefono**(number, required, unique) **correo**(string, required, unique)  **password**(string) **id_rol**(number, required) 
+------------ | ------------- | ------------ | -------------
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/signup | Registrar nuevo usuario | **nombre**(string, required, unique)  **telefono**(number, required, unique) **correo**(string, required, unique)  **password**(string) **id_rol**(number, required) 
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/login | Iniciar Sesión | **email**(string, required) **password** **fToken**(string)
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/send_code | Enviar código de verificación | **email**(string, required)
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/verify_code | Verificar código recibído | **email**(string, required) **code**(string, required)
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/auth/change_password | Cambiar contraseña | **codigo**(string, required) **password**(string, required)
+
+Requieren token bearer asignado en el login con vigencia de 1 día:
+
+### **Usuarios:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user*
+
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user | admin | Obtiene todos los usuarios con su información |  n/a
+DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/user/delete_user/:_id | admin o usuario | Elimina usuario | Id de usuario
+
+### **Contactos:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact*
+
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact | usuario | Crea un nuevo contacto | **name**(string, required)  **number**(number, required) **id_user**(number, required)  **email**(string, required)
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Obtiene todos los contactos pertenecientes al usuario |  Id de usuario
+DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/contact/:_id | usuario | Elimina contacto por id | Id de usuario a eliminar
+
