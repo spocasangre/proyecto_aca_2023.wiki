@@ -14,10 +14,10 @@ El componente del lado del servidor comprende una API REST implementada con el f
   * Mailsender
 
 * Externas:
-  *jjwt
-  *commons-i
-  *firebase-admin
-  *jts-core
+  * jjwt
+  * commons-i
+  * firebase-admin
+  * jts-core
 
 ### Arquitectura.
 
@@ -51,10 +51,13 @@ El framework utilizado viene con un mecanismo incorporado para la rápida y senc
 En nuestro caso las configuraciones necesarias a realizar son las siguientes:
 
 * spring.jpa.database = POSTGRESQL
-* spring.datasource.url = *<url de conexión propia>*
-* spring.datasource.url = *<url de conexión propia>*
-* spring.datasource.url = *<url de conexión propia>*
-* spring.datasource.url = *<url de conexión propia>*
-* spring.datasource.url = *<url de conexión propia>*
-* spring.datasource.url = *<url de conexión propia>*
-
+* spring.datasource.url = *<String: url de conexión propia>*
+* spring.datasource.username = *<String: nombre de usuario de la base de datos>*
+* spring.datasource.password = *<String: contraseña para el usuario de la base de datos ingresado anteriormente>*
+* spring.jpa.hibernate.ddl-auto= *<CREATE si es primera ocasión que se ejecuta y el esquema en la base no está creado ó NONE en caso contrario>*
+* latmobile.app.jwtSecret= *<String de carácter secreto con el que se encriptara el JWT>*
+* latmobile.app.jwtExpirationMs= *<Numero entero en milisegundos, el cuál definirá la duración de validez de los JWT tokens creados>*
+* ruta-imagenes=/uploads/
+* spring.jpa.properties.hibernate.globally_quoted_identifiers= true
+* app.firebase-configuration- *<String: nombre del archivo .json que contiene la configuración de firebase>*
+* app.firebase.google.maps.key= *<String: key de la api de google maps>*
