@@ -111,7 +111,7 @@ GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory/detail/:_
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory | admin | Crea un nuevo asesor | **type**(number, required)  **fullname**(string, required) **number**(snumber, required)  **image**(string)
 DELETE | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/advisory/delete_advisor/:_id | admin | Eliminar un asesor | id del asesor
 
-**Location:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location*
+**Locations:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location*
 
 Método | Ruta | Rol Requerido | Descripción | Parámetros 
 ------------ | ------------- | ------------ | ------------- | -------------
@@ -119,7 +119,21 @@ GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location | admin |
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location/detail/:_id | admin o usuario | Obtener información detallada de ubicación | id de la ubicación
 GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location/detail/maps_id/:_id | admin o usuario | Obtener información detallada de ubicación por su mapa | id del mapa
 POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location | admin o usuario | Crea un nueva ubicación | **id_user**(number, required)  **type**(number, required) **latitude**(snumber, required)  **longitude**(number, required)
-PUT | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location | admin | Agrega ubicaciones a un mapa | Array of: **idLocation**(number, required)  **mapId**(number, required)
+PUT | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location | admin | Agrega ubicaciones a un mapa | Array of object: **[** **idLocation**(number, required)  **mapId**(number, required) **]**
 PUT | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/location/update | usuario | Modifica ubicación | **idLocation**(number, required)  **title**(string, required) **description**(string)
 
+**Geozones:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone*
 
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone | admin o usuario | Obtener todas las geozonas | n/a
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone/activate/:_id | admin | Activa una geozona existente | id de geozona
+GET | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone/deactivate/:_id | admin | Desactiva una geozona existente | id de geozona
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone/checkpoint | admin o usuario | Verificar si una coordenada geográfica se encuentra adentro de una geozona (polígono de coordenadas geográficas) | **latitude**(number, required) **longitude**(number, required)
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/geozone | admin | Crea una nueva geozona | **name**(string, required) **desc**(string, required)
+
+**Coordinates:** *http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/coordinates*
+
+Método | Ruta | Rol Requerido | Descripción | Parámetros 
+------------ | ------------- | ------------ | ------------- | -------------
+POST | http://api-app-ellas.us-east-1.elasticbeanstalk.com/api/coordinates | admin | Agrega coordinadas a una geozona existente | **idGeo**(number, required) Array of object: **[** **latitude**(number, required) **longitude**(number, required) **]**
